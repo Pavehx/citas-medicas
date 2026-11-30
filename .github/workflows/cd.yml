@@ -26,6 +26,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Ejecutar pruebas antes de desplegar
+        env:
+          MI_SECRETO: ${{ secrets.MI_SECRETO }}
         run: NODE_ENV=test pnpm test
 
       - name: Disparar despliegue en Render

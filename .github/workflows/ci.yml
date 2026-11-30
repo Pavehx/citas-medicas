@@ -28,4 +28,6 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Correr pruebas
+        env:
+          MI_SECRETO: ${{ secrets.MI_SECRETO }}
         run: NODE_ENV=test pnpm test
