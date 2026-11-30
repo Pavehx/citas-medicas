@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citas Médicas · Estética Folk Collage</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías expresivas y legibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik+Spray+Paint&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Lilita One"', 'sans-serif'],
+            spray: ['"Rubik Spray Paint"', '"Lilita One"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            papel: '#F6EBD5',
+            azulejo: '#14607A',
+            talavera: '#1C7F96',
+            bugambilia: '#C9252D',
+            cempasuchil: '#F0A31C',
+            sol: '#F7C62F',
+            naranja: '#D9531E',
+            agave: '#26713A',
+            lima: '#9CC63B',
+            tinta: '#17130F',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estética mural callejero + lucha libre */
+    body {
+      background-color: #F6EBD5;
+      color: #17130F;
+      overflow-x: hidden;
+    }
+    .font-display { font-weight: 400 !important; letter-spacing: 0.01em; }
+
+    .sticker-card {
+      background-color: #FFFBF1;
+      border: 3px solid #17130F;
+      border-radius: 1.1rem;
+      box-shadow: 7px 7px 0 #17130F;
+    }
+    .sticker-card-soft {
+      background-color: #FFFBF1;
+      border: 2.5px solid #17130F;
+      border-radius: 0.9rem;
+      box-shadow: 4px 4px 0 #17130F;
+    }
+    .sticker-btn {
+      border: 2.5px solid #17130F;
+      border-radius: 0.8rem;
+      box-shadow: 4px 4px 0 #17130F;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .sticker-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #17130F; }
+    .sticker-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #17130F; }
+    .sticker-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cutout-badge { border: 2.5px solid #17130F; box-shadow: 3px 3px 0 #17130F; }
+
+    .collage-input {
+      background-color: #FFFFFF;
+      border: 2.5px solid #17130F;
+      border-radius: 0.7rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .collage-input:focus { outline: none; border-color: #14607A; box-shadow: 0 0 0 4px rgba(247, 198, 47, 0.7); }
+    :focus-visible { outline: 3px solid #14607A; outline-offset: 2px; }
+
+    /* Franja tipo rótulo */
+    .greca-divider {
+      height: 14px;
+      border-top: 3px solid #17130F;
+      background: linear-gradient(#C9252D 0 34%, #F7C62F 34% 67%, #26713A 67%);
+    }
+
+    /* Portada: pared verde con el grafiti de la foto */
+    .sticker-card.hero { background-color: #213C2E; color: #FFF6E0; }
+    .hero-wall {
+      height: 74px;
+      background: url("img/graffiti.webp") center / auto 100% repeat-x;
+      border-bottom: 4px solid #17130F;
+    }
+    .hero-title { text-shadow: 4px 4px 0 #17130F; line-height: 1.05; }
+    .hero-luchador { filter: drop-shadow(8px 6px 0 rgba(0, 0, 0, 0.45)); }
+
+    /* Fotos */
+    .avatar {
+      width: 4rem; height: 4rem; object-fit: cover; flex-shrink: 0;
+      border: 2.5px solid #17130F; border-radius: 0.8rem; box-shadow: 3px 3px 0 #17130F;
+    }
+    .tab-photo {
+      width: 2.75rem; height: 2.75rem; object-fit: cover;
+      border: 2.5px solid #17130F; border-radius: 999px; background: #fff;
+    }
+    .title-photo {
+      display: inline-block; width: 2.25rem; height: 2.25rem; object-fit: cover; vertical-align: middle;
+      border: 2px solid #17130F; border-radius: 999px;
+    }
+    .mural-frame { background: #fff; padding: 10px 10px 6px; transform: rotate(-1.2deg); }
+    .mural-frame img { width: 100%; display: block; border: 2.5px solid #17130F; }
+    .photo-shadow { filter: drop-shadow(5px 5px 0 rgba(23, 19, 15, 0.25)); }
+
+    /* Pestaña activa legible sobre fondo oscuro */
+    .role-tab.bg-talavera, .role-tab.bg-bugambilia { color: #FFFFFF; }
+    .role-tab span.font-mono { color: #17130F; }
+
+    .console-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .console-scroll::-webkit-scrollbar-track { background: #17130F; border-radius: 8px; }
+    .console-scroll::-webkit-scrollbar-thumb { background: #F0A31C; border-radius: 8px; border: 2px solid #17130F; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+  <!-- Contenedor principal -->
+  <div class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
+    <!-- Encabezado tipo Collage Pop Mexicano -->
+    <header class="sticker-card hero relative overflow-hidden">
+      <div class="hero-wall" aria-hidden="true"></div>
+      <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-4 flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="cutout-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sol text-tinta font-display font-bold text-xs sm:text-sm -rotate-1">
+              CLÍNICA · CITAS MÉDICAS
+            </span>
+            <span class="cutout-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bugambilia text-white font-mono font-semibold text-xs rotate-1">
+              Express + Zod + JWT + SQLite
+            </span>
+            <span class="cutout-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lima text-tinta font-mono font-semibold text-xs -rotate-1">
+              Backend Intacto
+            </span>
+          </div>
+
+          <h1 class="hero-title font-spray text-4xl sm:text-5xl xl:text-6xl text-amber-50">
+            Citas Médicas <span class="block text-sol">al Toque</span>
+          </h1>
+          <p class="text-sm sm:text-base text-amber-50 max-w-xl font-medium leading-relaxed">
+            Interfaz visual interactiva para probar tus rutas <span class="font-mono text-xs sm:text-sm bg-amber-100 text-tinta px-1.5 py-0.5 rounded border border-tinta">/paciente/citas</span>,
+            <span class="font-mono text-xs sm:text-sm bg-amber-100 text-tinta px-1.5 py-0.5 rounded border border-tinta">/login/*</span>,
+            <span class="font-mono text-xs sm:text-sm bg-amber-100 text-tinta px-1.5 py-0.5 rounded border border-tinta">/medico/citas</span> y
+            <span class="font-mono text-xs sm:text-sm bg-amber-100 text-tinta px-1.5 py-0.5 rounded border border-tinta">/admin/*</span> sin depender de Thunder Client.
+          </p>
+        </div>
+
+        <!-- Foto del luchador -->
+        <img src="img/luchador.webp" alt="Luchador con máscara plateada, negra y dorada" class="hero-luchador self-center lg:self-end lg:-mb-6 h-72 lg:h-96 w-auto shrink-0" />
+
+        <!-- Estado de conexión y controles rápidos -->
+        <div class="sticker-card-soft text-tinta p-3.5 sm:p-4 flex flex-col gap-3 min-w-[260px] lg:max-w-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-neutral-700">Estado del Servidor</span>
+            <span id="connectionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold border-2 border-tinta bg-amber-200 text-tinta">
+              <span id="connectionDot" class="w-2.5 h-2.5 rounded-full bg-naranja animate-pulse"></span>
+              <span id="connectionText">Verificando...</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="baseUrlInput" class="text-[11px] font-bold uppercase tracking-wider text-neutral-600">
+              URL Base del Backend
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="baseUrlInput"
+                type="text"
+                value="http://localhost:3000"
+                class="collage-input w-full px-3 py-1.5 font-mono text-xs sm:text-sm font-semibold"
+                placeholder="http://localhost:3000"
+              />
+              <button
+                id="checkHealthBtn"
+                type="button"
+                title="Probar conexión ahora"
+                class="sticker-btn px-3 py-1.5 bg-talavera text-white font-bold text-xs whitespace-nowrap"
+              >
+                Ping
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t-2 border-dashed border-neutral-300">
+            <label for="demoModeToggle" class="flex items-center gap-2 cursor-pointer select-none text-xs font-bold text-tinta">
+              <input id="demoModeToggle" type="checkbox" class="w-4 h-4 accent-bugambilia rounded border-2 border-tinta cursor-pointer" />
+              <span>Modo Demo / Offline automático</span>
+            </label>
+            <button
+              id="resetDemoBtn"
+              type="button"
+              class="text-xs font-bold underline text-azulejo hover:text-bugambilia"
+              title="Restablecer datos simulados del modo demo"
+            >
+              Reset Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greca decorativa inferior -->
+      <div class="greca-divider relative z-10"></div>
+    </header>
+
+    <!-- Banner informativo sobre backend sin modificar y sesión -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="sticker-card-soft p-4 bg-white flex items-start gap-3">
+        <img src="img/avatar-mascara.webp" alt="Máscara de luchador" class="avatar" />
+        <div>
+          <h2 class="font-display font-bold text-base text-tinta">Backend seguro!</h2>
+          <p class="text-xs sm:text-sm text-neutral-600 leading-snug mt-0.5">
+            Hecho con TypeScript, SQLite, Zod, JWT (<span class="font-mono">httpOnly</span>), Helmet, CORS y rate-limit de 20 req / 5 min.
+          </p>
+        </div>
+      </div>
+
+      <div class="sticker-card-soft p-4 bg-white flex items-start gap-3">
+        <img src="img/avatar-perrito.webp" alt="Perrito guardián" class="avatar" />
+        <div class="flex-1 min-w-0">
+          <h2 class="font-display font-bold text-base text-tinta">Sesión y Rol Activo</h2>
+          <div id="sessionSummary" class="text-xs sm:text-sm text-neutral-700 mt-0.5 font-medium">
+            Sin sesión iniciada en la interfaz. Inicia sesión en la pestaña de <span class="font-bold text-azulejo">Médico</span> o <span class="font-bold text-bugambilia">Administrador</span>.
+          </div>
+        </div>
+      </div>
+
+      <div class="sticker-card-soft p-4 bg-white flex items-start gap-3">
+        <img src="img/avatar-sombrero.webp" alt="Cactus con sombrero" class="avatar" />
+        <div>
+          <h2 class="font-display font-bold text-base text-tinta">Horarios de Atención</h2>
+          <p class="text-xs sm:text-sm text-neutral-600 leading-snug mt-0.5">
+            El backend asigna turnos de 1 hora entre <span class="font-mono font-bold text-tinta">09:00</span> y <span class="font-mono font-bold text-tinta">18:00</span> según citas pendientes del médico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selector de Rol / Vista Principal -->
+    <nav aria-label="Selector de rol" class="flex flex-wrap items-end gap-3">
+      <button
+        type="button"
+        data-role-tab="paciente"
+        class="role-tab sticker-btn px-5 py-3 font-display font-bold text-base sm:text-lg flex items-center gap-2.5 bg-sol text-tinta"
+      >
+        <img src="img/avatar-perrito.webp" alt="" class="tab-photo" />
+        <span>Paciente</span>
+        <span class="hidden sm:inline-block font-mono text-xs px-2 py-0.5 rounded-md bg-white/80 border border-tinta">POST /paciente/citas</span>
+      </button>
+
+      <button
+        type="button"
+        data-role-tab="medico"
+        class="role-tab sticker-btn px-5 py-3 font-display font-bold text-base sm:text-lg flex items-center gap-2.5 bg-white text-tinta"
+      >
+        <img src="img/avatar-mascara.webp" alt="" class="tab-photo" />
+        <span>Médico</span>
+        <span class="hidden sm:inline-block font-mono text-xs px-2 py-0.5 rounded-md bg-amber-100 border border-tinta">Citas y Liberar</span>
+      </button>
+
+      <button
+        type="button"
+        data-role-tab="admin"
+        class="role-tab sticker-btn px-5 py-3 font-display font-bold text-base sm:text-lg flex items-center gap-2.5 bg-white text-tinta"
+      >
+        <img src="img/avatar-sombrero.webp" alt="" class="tab-photo" />
+        <span>Administrador</span>
+        <span class="hidden sm:inline-block font-mono text-xs px-2 py-0.5 rounded-md bg-amber-100 border border-tinta">Médicos y Citas</span>
+      </button>
+      <img src="img/cactus.webp" alt="" class="photo-shadow hidden md:block ml-auto mr-4 h-32 w-auto -mb-6 pointer-events-none" />
+    </nav>
+
+    <!-- Caja de notificación / alerta visual (sin alert()) -->
+    <div id="feedbackBanner" class="hidden sticker-card-soft p-4 transition-all" role="status" aria-live="polite">
+      <div class="flex items-start justify-between gap-3">
+        <div id="feedbackContent" class="text-sm font-semibold"></div>
+        <button id="closeFeedbackBtn" type="button" class="text-xs font-extrabold px-2 py-1 rounded border border-tinta bg-white hover:bg-neutral-100">
+          Cerrar ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: PACIENTE                                                     -->
+    <!-- ===================================================================== -->
+    <main id="panel-paciente" class="role-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Formulario de registro de cita -->
+      <section class="sticker-card p-5 sm:p-6 lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-neutral-200 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-lima text-tinta border border-tinta mb-1">
+              POST /paciente/citas
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-tinta">Agendar Cita Médica</h2>
+          </div>
+          <button
+            id="fillSamplePatientBtn"
+            type="button"
+            class="sticker-btn px-3 py-1.5 bg-amber-100 text-tinta text-xs font-bold"
+          >
+            Llenar ejemplo válido
+          </button>
+        </div>
+
+        <form id="pacienteCitaForm" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- NSS -->
+            <div>
+              <label for="nss" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                NSS (Número de Seguro Social) *
+              </label>
+              <input
+                id="nss"
+                name="nss"
+                type="text"
+                inputmode="numeric"
+                placeholder="Ej. 1234567890"
+                class="collage-input w-full px-3.5 py-2.5 text-sm font-medium"
+              />
+              <p class="text-[11px] text-neutral-500 mt-1">Mínimo 5 dígitos, solo números <span class="font-mono">^[0-9]+$</span>.</p>
+              <p data-error-for="nss" class="text-xs font-bold text-bugambilia mt-1 hidden"></p>
+            </div>
+
+            <!-- CURP -->
+            <div>
+              <label for="curp" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                CURP *
+              </label>
+              <input
+                id="curp"
+                name="curp"
+                type="text"
+                placeholder="Ej. GAVM980101HMCRLN01"
+                class="collage-input w-full px-3.5 py-2.5 text-sm font-mono uppercase"
+              />
+              <p class="text-[11px] text-neutral-500 mt-1">Mínimo 10 caracteres alfanuméricos <span class="font-mono">^[a-zA-Z0-9]+$</span>.</p>
+              <p data-error-for="curp" class="text-xs font-bold text-bugambilia mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Nombre -->
+            <div>
+              <label for="nombrePaciente" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                Nombre completo del paciente *
+              </label>
+              <input
+                id="nombrePaciente"
+                name="nombre"
+                type="text"
+                placeholder="Ej. Sofía Hernández López"
+                class="collage-input w-full px-3.5 py-2.5 text-sm font-medium"
+              />
+              <p class="text-[11px] text-neutral-500 mt-1">Mínimo 3 caracteres: letras, acentos, Ñ y espacios.</p>
+              <p data-error-for="nombre" class="text-xs font-bold text-bugambilia mt-1 hidden"></p>
+            </div>
+
+            <!-- Teléfono -->
+            <div>
+              <label for="telefono" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                Teléfono de contacto *
+              </label>
+              <input
+                id="telefono"
+                name="telefono"
+                type="text"
+                inputmode="numeric"
+                placeholder="Ej. 4431234567"
+                class="collage-input w-full px-3.5 py-2.5 text-sm font-medium"
+              />
+              <p class="text-[11px] text-neutral-500 mt-1">Mínimo 10 dígitos numéricos <span class="font-mono">^[0-9]+$</span>.</p>
+              <p data-error-for="telefono" class="text-xs font-bold text-bugambilia mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <!-- ID Médico -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <label for="idMedico" class="block text-xs font-extrabold uppercase tracking-wider text-tinta">
+                ID del Médico *
+              </label>
+              <span class="text-[11px] font-semibold text-azulejo">
+                El esquema Zod exige <span class="font-mono">idMedico: z.number()</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input
+                id="idMedico"
+                name="idMedico"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                class="collage-input w-full px-3.5 py-2.5 text-sm font-mono font-bold sm:col-span-1"
+              />
+              <select
+                id="quickMedicoSelect"
+                class="collage-input w-full px-3 py-2.5 text-xs sm:text-sm font-semibold sm:col-span-2"
+                title="Selector rápido de médicos conocidos"
+              >
+                <option value="">— Seleccionar médico sugerido —</option>
+              </select>
+            </div>
+            <p data-error-for="idMedico" class="text-xs font-bold text-bugambilia mt-1 hidden"></p>
+          </div>
+
+          <!-- Síntomas -->
+          <div>
+            <label for="sintomas" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+              Síntomas *
+            </label>
+            <textarea
+              id="sintomas"
+              name="sintomas"
+              rows="3"
+              placeholder="Ej. Dolor de garganta, fiebre leve desde ayer, malestar general."
+              class="collage-input w-full px-3.5 py-2.5 text-sm font-medium"
+            ></textarea>
+            <p class="text-[11px] text-neutral-500 mt-1">
+              Mínimo 3 caracteres. Permitidos: letras, números, espacios, comas y puntos (<span class="font-mono">^[a-zA-Z0-9\s,.]+$</span>).
+            </p>
+            <p data-error-for="sintomas" class="text-xs font-bold text-bugambilia mt-1 hidden"></p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              class="sticker-btn px-6 py-3 bg-agave text-white font-display font-bold text-base flex items-center gap-2"
+            >
+              <span>Confirmar y Solicitar Cita</span>
+              <span>→</span>
+            </button>
+            <button
+              type="button"
+              id="clearPacienteFormBtn"
+              class="sticker-btn px-4 py-3 bg-white text-tinta font-bold text-sm"
+            >
+              Limpiar campos
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Resultado de cita asignada y guía de validación -->
+      <aside class="space-y-5 lg:col-span-5">
+        <div id="citaConfirmadaCard" class="sticker-card p-5 sm:p-6 bg-amber-50">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-display font-bold text-lg text-tinta flex items-center gap-2"><img src="img/avatar-luchadora.webp" alt="" class="title-photo" /> Comprobante de Turno</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-sol border border-tinta text-tinta">
+              09:00 – 18:00
+            </span>
+          </div>
+          <div id="citaConfirmadaBody" class="text-sm text-neutral-700 space-y-2">
+            <p>
+              Cuando envíes una cita válida, aquí aparecerá tu <span class="font-bold text-tinta">hora asignada</span> y el <span class="font-mono font-bold text-tinta">id_cita</span> devuelto por el servidor.
+            </p>
+          </div>
+        </div>
+
+        <div class="sticker-card-soft p-5 bg-white space-y-3">
+          <h3 class="font-display font-bold text-lg text-tinta flex items-center gap-2">
+            <img src="img/avatar-mascara.webp" alt="" class="title-photo" /> Reglas Zod (<span class="font-mono text-sm">esquemaCita</span>)
+          </h3>
+          <ul class="text-xs sm:text-sm text-neutral-700 space-y-1.5 list-disc pl-5">
+            <li><span class="font-mono font-bold">nss</span>: obligatorio, ≥ 5 dígitos numéricos.</li>
+            <li><span class="font-mono font-bold">curp</span>: ≥ 10 caracteres alfanuméricos.</li>
+            <li><span class="font-mono font-bold">nombre</span>: ≥ 3 caracteres (letras, acentos, espacios).</li>
+            <li><span class="font-mono font-bold">telefono</span>: ≥ 10 dígitos numéricos.</li>
+            <li><span class="font-mono font-bold">sintomas</span>: ≥ 3 caracteres (letras, números, espacios, <span class="font-mono">,</span> y <span class="font-mono">.</span>).</li>
+            <li><span class="font-mono font-bold">idMedico</span>: número entero existente en la tabla <span class="font-mono">medicos</span>.</li>
+          </ul>
+        </div>
+
+        <figure class="sticker-card mural-frame">
+          <img src="img/mural.webp" alt="Mural callejero de un abuelo con lentes oscuros y una niña con máscara de luchadora" width="331" height="282" />
+          <figcaption class="font-spray text-center text-lg text-tinta pt-1">¡Salud, barrio!</figcaption>
+        </figure>
+      </aside>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: MÉDICO                                                       -->
+    <!-- ===================================================================== -->
+    <section id="panel-medico" class="role-panel hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Login / Sesión Médico -->
+      <div class="sticker-card p-5 sm:p-6 lg:col-span-5 space-y-4">
+        <div class="border-b-2 border-dashed border-neutral-200 pb-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-talavera text-white border border-tinta mb-1">
+            POST /login/medico · POST /logout
+          </span>
+          <h2 class="font-display text-2xl font-bold text-tinta">Acceso Médico</h2>
+          <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">
+            Valida credenciales contra SQLite y guarda cookie JWT (<span class="font-mono">30m</span>).
+          </p>
+        </div>
+
+        <form id="loginMedicoForm" class="space-y-3.5" novalidate>
+          <div>
+            <label for="medicoUsuario" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+              Usuario Médico *
+            </label>
+            <input
+              id="medicoUsuario"
+              name="usuario"
+              type="text"
+              placeholder="Ej. drjuan"
+              class="collage-input w-full px-3.5 py-2 text-sm font-medium"
+            />
+          </div>
+
+          <div>
+            <label for="medicoPassword" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+              Contraseña *
+            </label>
+            <input
+              id="medicoPassword"
+              name="password"
+              type="password"
+              placeholder="Ej. clave123!"
+              class="collage-input w-full px-3.5 py-2 text-sm font-medium"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="submit"
+              class="sticker-btn px-5 py-2.5 bg-azulejo text-white font-display font-bold text-sm sm:text-base"
+            >
+              Iniciar Sesión Médico
+            </button>
+            <button
+              type="button"
+              data-logout-btn
+              class="sticker-btn px-4 py-2.5 bg-white text-tinta font-bold text-xs sm:text-sm"
+            >
+              Cerrar Sesión
+            </button>
+          </div>
+        </form>
+
+        <div class="p-3 rounded-xl bg-blue-50 border-2 border-tinta text-xs text-neutral-700 space-y-1">
+          <p class="font-bold text-azulejo">Tip en Modo Demo:</p>
+          <p>Puedes entrar con <span class="font-mono font-bold">drjuan</span> / <span class="font-mono font-bold">salud123!</span> (ID 1) o <span class="font-mono font-bold">dramaria</span> / <span class="font-mono font-bold">clinica456!</span> (ID 2), o con cualquier médico que agregues como Admin.</p>
+        </div>
+      </div>
+
+      <!-- Citas pendientes del médico -->
+      <div class="sticker-card p-5 sm:p-6 lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-neutral-200 pb-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-sol text-tinta border border-tinta mb-1">
+              GET /medico/citas · PUT /medico/citas/:id/liberar
+            </span>
+            <h2 class="font-display text-2xl font-bold text-tinta">Mis Citas Pendientes</h2>
+          </div>
+          <button
+            id="refreshMedicoCitasBtn"
+            type="button"
+            class="sticker-btn px-4 py-2 bg-lima text-tinta font-bold text-xs sm:text-sm flex items-center gap-1.5"
+          >
+            <span>↻ Actualizar Citas</span>
+          </button>
+        </div>
+
+        <div id="medicoCitasContainer" class="space-y-3">
+          <div class="p-6 text-center rounded-xl border-2 border-dashed border-neutral-300 bg-neutral-50 text-sm text-neutral-600">
+            Inicia sesión como <span class="font-bold text-tinta">Médico</span> y haz clic en <span class="font-bold text-tinta">Actualizar Citas</span> para consultar tus pacientes pendientes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: ADMINISTRADOR                                                -->
+    <!-- ===================================================================== -->
+    <section id="panel-admin" class="role-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Login Admin -->
+        <div class="sticker-card p-5 sm:p-6 lg:col-span-5 space-y-4">
+          <div class="border-b-2 border-dashed border-neutral-200 pb-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-bugambilia text-white border border-tinta mb-1">
+              POST /login/admin · POST /logout
+            </span>
+            <h2 class="font-display text-2xl font-bold text-tinta">Acceso Administrador</h2>
+            <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">
+              Autentica contra <span class="font-mono">usuario_valido</span> y <span class="font-mono">password_valido</span> del <span class="font-mono">.env</span>.
+            </p>
+          </div>
+
+          <form id="loginAdminForm" class="space-y-3.5" novalidate>
+            <div>
+              <label for="adminUsuario" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                Usuario Admin *
+              </label>
+              <input
+                id="adminUsuario"
+                name="usuario"
+                type="text"
+                placeholder="Ej. admin123"
+                class="collage-input w-full px-3.5 py-2 text-sm font-medium"
+              />
+            </div>
+
+            <div>
+              <label for="adminPassword" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                Contraseña Admin *
+              </label>
+              <input
+                id="adminPassword"
+                name="password"
+                type="password"
+                placeholder="Ej. adminPass!23"
+                class="collage-input w-full px-3.5 py-2 text-sm font-medium"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="submit"
+                class="sticker-btn px-5 py-2.5 bg-bugambilia text-white font-display font-bold text-sm sm:text-base"
+              >
+                Iniciar Sesión Admin
+              </button>
+              <button
+                type="button"
+                data-logout-btn
+                class="sticker-btn px-4 py-2.5 bg-white text-tinta font-bold text-xs sm:text-sm"
+              >
+                Cerrar Sesión
+              </button>
+            </div>
+          </form>
+
+          <div class="p-3 rounded-xl bg-pink-50 border-2 border-tinta text-xs text-neutral-700">
+            <span class="font-bold text-bugambilia">Tip en Modo Demo:</span> Puedes usar cualquier usuario/contraseña válido según el esquema Zod (ej. <span class="font-mono font-bold">admin</span> / <span class="font-mono font-bold">admin123!</span>).
+          </div>
+        </div>
+
+        <!-- Registrar Nuevo Médico -->
+        <div class="sticker-card p-5 sm:p-6 lg:col-span-7 space-y-4">
+          <div class="border-b-2 border-dashed border-neutral-200 pb-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cempasuchil text-tinta border border-tinta mb-1">
+              POST /admin/medicos
+            </span>
+            <h2 class="font-display text-2xl font-bold text-tinta">Agregar Médico a SQLite</h2>
+            <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">
+              Inserta un nuevo registro en la tabla <span class="font-mono">medicos</span> (requiere rol <span class="font-mono">admin</span>).
+            </p>
+          </div>
+
+          <form id="crearMedicoForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4" novalidate>
+            <div class="sm:col-span-3 md:col-span-1">
+              <label for="medicoNombre" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                Nombre del Médico *
+              </label>
+              <input
+                id="medicoNombre"
+                name="nombre"
+                type="text"
+                placeholder="Ej. Dra. Elena Ruiz"
+                class="collage-input w-full px-3.5 py-2 text-sm font-medium"
+              />
+            </div>
+
+            <div>
+              <label for="nuevoMedicoUsuario" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                Usuario *
+              </label>
+              <input
+                id="nuevoMedicoUsuario"
+                name="usuario"
+                type="text"
+                placeholder="Ej. draelena"
+                class="collage-input w-full px-3.5 py-2 text-sm font-medium"
+              />
+            </div>
+
+            <div>
+              <label for="nuevoMedicoPassword" class="block text-xs font-extrabold uppercase tracking-wider text-tinta mb-1">
+                Contraseña *
+              </label>
+              <input
+                id="nuevoMedicoPassword"
+                name="password"
+                type="text"
+                placeholder="Ej. medPass!99"
+                class="collage-input w-full px-3.5 py-2 text-sm font-medium"
+              />
+            </div>
+
+            <div class="sm:col-span-3 pt-1">
+              <button
+                type="submit"
+                class="sticker-btn px-5 py-2.5 bg-naranja text-white font-display font-bold text-sm sm:text-base"
+              >
+                + Registrar Médico
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Listado general de citas para Admin -->
+      <div class="sticker-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-neutral-200 pb-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-azulejo text-white border border-tinta mb-1">
+              GET /admin/citas · DELETE /admin/citas/:id
+            </span>
+            <h2 class="font-display text-2xl font-bold text-tinta">Todas las Citas Registradas</h2>
+          </div>
+          <button
+            id="refreshAdminCitasBtn"
+            type="button"
+            class="sticker-btn px-4 py-2 bg-sol text-tinta font-bold text-xs sm:text-sm"
+          >
+            ↻ Consultar Todas las Citas
+          </button>
+        </div>
+
+        <div id="adminCitasContainer" class="overflow-x-auto">
+          <div class="p-6 text-center rounded-xl border-2 border-dashed border-neutral-300 bg-neutral-50 text-sm text-neutral-600">
+            Inicia sesión como <span class="font-bold text-tinta">Administrador</span> y haz clic en <span class="font-bold text-tinta">Consultar Todas las Citas</span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CONSOLA / INSPECTOR DE PETICIONES HTTP Y SEGURIDAD                    -->
+    <!-- ===================================================================== -->
+    <section class="sticker-card p-5 sm:p-6 bg-tinta text-amber-50 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-700 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-lima inline-block"></span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-sol">
+            Consola HTTP &amp; Auditoría de Seguridad
+          </h2>
+          <span class="hidden sm:inline-block font-mono text-xs px-2 py-0.5 rounded bg-neutral-800 text-amber-200 border border-neutral-700">
+            credentials: "include" · Zod · JWT · RateLimit(10/5m) · Timeout(5s)
+          </span>
+        </div>
+
+        <button
+          id="clearLogsBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-neutral-800 hover:bg-neutral-700 text-amber-100 border border-neutral-600"
+        >
+          Limpiar bitácora
+        </button>
+      </div>
+
+      <div id="httpLogList" class="console-scroll max-h-80 overflow-y-auto space-y-2.5 pr-1 font-mono text-xs">
+        <div class="p-3 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-400">
+          Listo para registrar peticiones a tu backend Express. Cada acción mostrará método, endpoint, código HTTP (200, 400, 401, 403, 404, 408, 429) y respuesta JSON.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pie de página -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 mt-2 flex items-end justify-between" aria-hidden="true">
+    <img src="img/cactus.webp" alt="" class="photo-shadow h-36 sm:h-48 w-auto" />
+    <img src="img/perrito.webp" alt="" class="photo-shadow h-32 sm:h-44 w-auto" />
+  </div>
+
+  <footer class="relative z-10 border-t-2 border-tinta bg-tinta">
+    <div class="greca-divider"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-amber-50 font-medium">
+      <span>Sistema de Citas Médicas · Interfaz Collage Folk Mexicano</span>
+      <span class="font-mono text-xs">Sin modificar el código del servidor TypeScript</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // ESTADO GLOBAL Y SIMULACIÓN DEMO (SIN TOCAR EL BACKEND REAL)
+    // =========================================================================
+    const state = {
+      activeRole: "paciente",
+      backendOnline: null, // true | false | null
+      demoAutoFallback: true, // Si localhost:3000 no responde o da error de red, usa simulación local
+      forceDemoMode: false, // Activado si el usuario marca el checkbox
+      session: {
+        authenticated: false,
+        rol: null, // "admin" | "medico" | null
+        usuario: null,
+        id: null,
+        simulated: false,
+      },
+      // Estado simulado en memoria para pruebas sin backend levantado
+      demoDb: {
+        medicos: [
+          { id: 1, nombre: "Dr. Juan Pérez", usuario: "drjuan", password: "salud123!" },
+          { id: 2, nombre: "Dra. María González", usuario: "dramaria", password: "clinica456!" },
+        ],
+        citas: [
+          {
+            id: 101,
+            nss: "1234567890",
+            curp: "PEGJ900101HMCRLN01",
+            nombre: "Jorge Peña Morales",
+            telefono: "4432221100",
+            sintomas: "Dolor de cabeza y fiebre ligera",
+            idMedico: 1,
+            hora: "09:00",
+            estado: "pendiente",
+          },
+          {
+            id: 102,
+            nss: "9876543210",
+            curp: "LOMR950505MMCRLN02",
+            nombre: " Mariana López Ramírez",
+            telefono: "4435558899",
+            sintomas: "Tos seca persistente",
+            idMedico: 2,
+            hora: "09:00",
+            estado: "pendiente",
+          },
+        ],
+        nextCitaId: 103,
+        nextMedicoId: 3,
+      },
+    };
+
+    // =========================================================================
+    // REGLAS DE VALIDACIÓN ALINEADAS CON ZOD (esquema_auth.ts)
+    // =========================================================================
+    const ZOD_RULES = {
+      login: {
+        usuarioMin: 3,
+        usuarioRegex: /^[a-zA-Z0-9]+$/,
+        passwordMin: 4,
+        passwordRegex: /^[a-zA-Z0-9\s!#]+$/,
+      },
+      cita: {
+        nssMin: 5,
+        nssRegex: /^[0-9]+$/,
+        curpMin: 10,
+        curpRegex: /^[a-zA-Z0-9]+$/,
+        nombreMin: 3,
+        nombreRegex: /^[a-zA-ZÁÉÍÓÜáéíóúÑñ\s]+$/,
+        telefonoMin: 10,
+        telefonoRegex: /^[0-9]+$/,
+        sintomasMin: 3,
+        sintomasRegex: /^[a-zA-Z0-9\s,.]+$/,
+      },
+    };
+
+    function validateCitaClient(payload) {
+      const errors = {};
+
+      if (!payload.nss || String(payload.nss).trim().length < ZOD_RULES.cita.nssMin) {
+        errors.nss = "El NSS es obligatorio (mínimo 5 dígitos).";
+      } else if (!ZOD_RULES.cita.nssRegex.test(String(payload.nss))) {
+        errors.nss = "El NSS solo debe contener números.";
+      }
+
+      if (!payload.curp || String(payload.curp).trim().length < ZOD_RULES.cita.curpMin) {
+        errors.curp = "CURP inválido (mínimo 10 caracteres).";
+      } else if (!ZOD_RULES.cita.curpRegex.test(String(payload.curp))) {
+        errors.curp = "El CURP solo puede contener letras y números.";
+      }
+
+      if (!payload.nombre || String(payload.nombre).trim().length < ZOD_RULES.cita.nombreMin) {
+        errors.nombre = "El nombre es obligatorio (mínimo 3 caracteres).";
+      } else if (!ZOD_RULES.cita.nombreRegex.test(String(payload.nombre))) {
+        errors.nombre = "El nombre solo puede contener letras y espacios.";
+      }
+
+      if (!payload.telefono || String(payload.telefono).trim().length < ZOD_RULES.cita.telefonoMin) {
+        errors.telefono = "Teléfono inválido (mínimo 10 dígitos).";
+      } else if (!ZOD_RULES.cita.telefonoRegex.test(String(payload.telefono))) {
+        errors.telefono = "El teléfono solo debe contener números.";
+      }
+
+      if (!payload.sintomas || String(payload.sintomas).trim().length < ZOD_RULES.cita.sintomasMin) {
+        errors.sintomas = "Ingrese síntomas válidos (mínimo 3 caracteres).";
+      } else if (!ZOD_RULES.cita.sintomasRegex.test(String(payload.sintomas))) {
+        errors.sintomas = "Los síntomas contienen caracteres especiales no permitidos.";
+      }
+
+      if (typeof payload.idMedico !== "number" || Number.isNaN(payload.idMedico) || payload.idMedico <= 0) {
+        errors.idMedico = "El ID del médico debe ser un número válido.";
+      }
+
+      return errors;
+    }
+
+    function validateLoginClient(usuario, password) {
+      const msgs = [];
+      if (!usuario || usuario.length < ZOD_RULES.login.usuarioMin) {
+        msgs.push("El usuario debe tener al menos 3 caracteres.");
+      } else if (!ZOD_RULES.login.usuarioRegex.test(usuario)) {
+        msgs.push("El usuario solo puede contener letras y números.");
+      }
+
+      if (!password || password.length < ZOD_RULES.login.passwordMin) {
+        msgs.push("La contraseña debe tener al menos 4 caracteres.");
+      } else if (!ZOD_RULES.login.passwordRegex.test(password)) {
+        msgs.push("La contraseña solo puede contener letras, números y símbolos permitidos.");
+      }
+      return msgs;
+    }
+
+    // =========================================================================
+    // UTILIDADES DE UI, MENSAJES Y CONSOLA HTTP
+    // =========================================================================
+    function getBaseUrl() {
+      const raw = document.getElementById("baseUrlInput").value.trim();
+      return (raw || "http://localhost:3000").replace(/\/+$/, "");
+    }
+
+    function showBanner(type, htmlMessage) {
+      const banner = document.getElementById("feedbackBanner");
+      const content = document.getElementById("feedbackContent");
+      banner.classList.remove("hidden", "bg-emerald-50", "bg-rose-50", "bg-amber-50");
+
+      if (type === "success") {
+        banner.classList.add("bg-emerald-50");
+      } else if (type === "error") {
+        banner.classList.add("bg-rose-50");
+      } else {
+        banner.classList.add("bg-amber-50");
+      }
+
+      content.innerHTML = htmlMessage;
+    }
+
+    function hideBanner() {
+      document.getElementById("feedbackBanner").classList.add("hidden");
+    }
+
+    function setFieldError(fieldName, message) {
+      const el = document.querySelector(`[data-error-for="${fieldName}"]`);
+      if (!el) return;
+      if (message) {
+        el.textContent = message;
+        el.classList.remove("hidden");
+      } else {
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+    }
+
+    function clearCitaFormErrors() {
+      ["nss", "curp", "nombre", "telefono", "idMedico", "sintomas"].forEach((f) => setFieldError(f, ""));
+    }
+
+    function updateConnectionUI() {
+      const badge = document.getElementById("connectionBadge");
+      const dot = document.getElementById("connectionDot");
+      const text = document.getElementById("connectionText");
+
+      badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold border-2 border-tinta";
+
+      if (state.forceDemoMode) {
+        badge.classList.add("bg-sol", "text-tinta");
+        dot.className = "w-2.5 h-2.5 rounded-full bg-bugambilia";
+        text.textContent = "Modo Demo Activo";
+      } else if (state.backendOnline === true) {
+        badge.classList.add("bg-lima", "text-tinta");
+        dot.className = "w-2.5 h-2.5 rounded-full bg-agave";
+        text.textContent = "Backend Conectado";
+      } else if (state.backendOnline === false) {
+        badge.classList.add("bg-amber-200", "text-tinta");
+        dot.className = "w-2.5 h-2.5 rounded-full bg-naranja";
+        text.textContent = "Offline (Demo listo)";
+      } else {
+        badge.classList.add("bg-neutral-200", "text-tinta");
+        dot.className = "w-2.5 h-2.5 rounded-full bg-neutral-500 animate-pulse";
+        text.textContent = "Verificando...";
+      }
+    }
+
+    function updateSessionUI() {
+      const el = document.getElementById("sessionSummary");
+      if (!state.session.authenticated) {
+        el.innerHTML =
+          'Sin sesión activa en la app. Inicia sesión como <span class="font-bold text-azulejo">Médico</span> o <span class="font-bold text-bugambilia">Administrador</span>.';
+        return;
+      }
+
+      const modeTag = state.session.simulated
+        ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-sol text-tinta border border-tinta font-mono text-[10px]">DEMO</span>'
+        : '<span class="ml-1 px-1.5 py-0.5 rounded bg-lima text-tinta border border-tinta font-mono text-[10px]">COOKIE</span>';
+
+      el.innerHTML = `Sesión iniciada como <span class="font-extrabold text-tinta">${escapeHtml(state.session.usuario)}</span> · Rol: <span class="font-mono font-bold uppercase text-azulejo">${escapeHtml(state.session.rol)}</span>${modeTag}`;
+    }
+
+    function appendHttpLog({ method, path, status, data, isDemo = false }) {
+      const list = document.getElementById("httpLogList");
+      if (list.children.length === 1 && list.children[0].textContent.includes("Listo para registrar")) {
+        list.innerHTML = "";
+      }
+
+      const timeStr = new Date().toLocaleTimeString("es-MX", { hour12: false });
+      const isOk = status >= 200 && status < 300;
+      const statusBadgeClass = isOk
+        ? "bg-emerald-950 text-emerald-300 border-emerald-600"
+        : "bg-rose-950 text-rose-300 border-rose-600";
+
+      const item = document.createElement("div");
+      item.className = "p-3 rounded-xl bg-neutral-900/95 border border-neutral-800 space-y-1.5";
+      item.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-neutral-500">[${timeStr}]</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">${escapeHtml(method)}</span>
+            <span class="text-white font-semibold">${escapeHtml(path)}</span>
+            ${
+              isDemo
+                ? '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 text-[10px]">SIMULACIÓN DEMO</span>'
+                : '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px]">LOCALHOST</span>'
+            }
+          </div>
+          <span class="px-2 py-0.5 rounded border font-bold ${statusBadgeClass}">HTTP ${status}</span>
+        </div>
+        <pre class="text-[11px] text-amber-100/90 overflow-x-auto whitespace-pre-wrap break-words bg-black/40 p-2 rounded-lg border border-neutral-800/80">${escapeHtml(
+          JSON.stringify(data, null, 2)
+        )}</pre>
+      `;
+
+      list.prepend(item);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function refreshMedicoSuggestions() {
+      const select = document.getElementById("quickMedicoSelect");
+      const currentVal = select.value;
+      select.innerHTML = '<option value="">— Seleccionar médico sugerido —</option>';
+
+      state.demoDb.medicos.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = String(m.id);
+        opt.textContent = `ID ${m.id} · ${m.nombre} (@${m.usuario})`;
+        select.appendChild(opt);
+      });
+      select.value = currentVal;
+    }
+
+    // =========================================================================
+    // MOTOR DE PETICIONES CON CREDENCIALES Y FALLBACK DEMO
+    // =========================================================================
+    async function checkBackendHealth(silent = false) {
+      const url = `${getBaseUrl()}/admin/citas`;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2200);
+
+      try {
+        // Un 401/403 significa que el servidor Express está arriba y respondiendo
+        const res = await fetch(url, {
+          method: "GET",
+          credentials: "include",
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
+        state.backendOnline = true;
+        updateConnectionUI();
+        if (!silent) {
+          showBanner("success", `¡Conexión exitosa con <span class="font-mono">${escapeHtml(getBaseUrl())}</span>! El servidor respondió con estado HTTP <span class="font-mono font-bold">${res.status}</span>.`);
+        }
+        return true;
+      } catch (err) {
+        clearTimeout(timeoutId);
+        state.backendOnline = false;
+        updateConnectionUI();
+        if (!silent) {
+          const demoMsg = state.demoAutoFallback
+            ? "El <strong>Modo Demo / Offline automático</strong> está activo para que puedas seguir probando todo visualmente."
+            : "Activa el <strong>Modo Demo</strong> si deseas simular respuestas sin el servidor encendido.";
+          showBanner("warn", `No se pudo alcanzar <span class="font-mono">${escapeHtml(getBaseUrl())}</span> (puede estar apagado o bloqueado por CORS/Rate-Limit). ${demoMsg}`);
+        }
+        return false;
+      }
+    }
+
+    /**
+     * Simula las rutas del backend respetando validaciones, roles y horarios
+     * cuando el servidor no está disponible o el usuario activa el Modo Demo.
+     */
+    function handleSimulatedRequest(method, path, body = null) {
+      // 1. POST /login/admin
+      if (method === "POST" && path === "/login/admin") {
+        const valErrors = validateLoginClient(body?.usuario || "", body?.password || "");
+        if (valErrors.length > 0) {
+          return { status: 400, data: { error: valErrors }, isDemo: true };
+        }
+        state.session = {
+          authenticated: true,
+          rol: "admin",
+          usuario: body.usuario,
+          id: null,
+          simulated: true,
+        };
+        updateSessionUI();
+        return { status: 200, data: { message: "Inicio de sesión Admin exitoso (Simulado)" }, isDemo: true };
+      }
+
+      // 2. POST /login/medico
+      if (method === "POST" && path === "/login/medico") {
+        const valErrors = validateLoginClient(body?.usuario || "", body?.password || "");
+        if (valErrors.length > 0) {
+          return { status: 400, data: { error: valErrors }, isDemo: true };
+        }
+        const medico = state.demoDb.medicos.find(
+          (m) => m.usuario === body.usuario && m.password === body.password
+        );
+        if (!medico) {
+          return { status: 401, data: { error: "Error de autenticación" }, isDemo: true };
+        }
+        state.session = {
+          authenticated: true,
+          rol: "medico",
+          usuario: medico.usuario,
+          id: medico.id,
+          simulated: true,
+        };
+        updateSessionUI();
+        return { status: 200, data: { message: "Inicio de sesión Médico exitoso (Simulado)" }, isDemo: true };
+      }
+
+      // 3. POST /logout
+      if (method === "POST" && path === "/logout") {
+        state.session = { authenticated: false, rol: null, usuario: null, id: null, simulated: true };
+        updateSessionUI();
+        return { status: 200, data: { message: "Cierre de sesión exitoso" }, isDemo: true };
+      }
+
+      // 4. POST /paciente/citas
+      if (method === "POST" && path === "/paciente/citas") {
+        const errs = validateCitaClient(body || {});
+        if (Object.keys(errs).length > 0) {
+          return { status: 400, data: { error: Object.values(errs) }, isDemo: true };
+        }
+        const medico = state.demoDb.medicos.find((m) => m.id === Number(body.idMedico));
+        if (!medico) {
+          return { status: 404, data: { error: "Médico no encontrado" }, isDemo: true };
+        }
+        const pendientes = state.demoDb.citas.filter(
+          (c) => c.idMedico === Number(body.idMedico) && c.estado === "pendiente"
+        );
+        const horaAsignada = 9 + pendientes.length;
+        if (horaAsignada > 18) {
+          return { status: 400, data: { error: "Sin disponibilidad hoy" }, isDemo: true };
+        }
+        const horaFormateada = `${String(horaAsignada).padStart(2, "0")}:00`;
+        const nuevaCita = {
+          id: state.demoDb.nextCitaId++,
+          nss: String(body.nss).trim(),
+          curp: String(body.curp).trim().toUpperCase(),
+          nombre: String(body.nombre).trim(),
+          telefono: String(body.telefono).trim(),
+          sintomas: String(body.sintomas).trim(),
+          idMedico: Number(body.idMedico),
+          hora: horaFormateada,
+          estado: "pendiente",
+        };
+        state.demoDb.citas.push(nuevaCita);
+        return {
+          status: 200,
+          data: { hora_asignada: horaFormateada, id_cita: nuevaCita.id },
+          isDemo: true,
+        };
+      }
+
+      // Verificación de rol para rutas protegidas
+      const checkRole = (roles) => {
+        if (!state.session.authenticated) {
+          return { status: 401, data: { error: "No hay token" }, isDemo: true };
+        }
+        if (!roles.includes(state.session.rol)) {
+          return { status: 403, data: { error: "Rol no autorizado" }, isDemo: true };
+        }
+        return null;
+      };
+
+      // 5. GET /medico/citas
+      if (method === "GET" && path === "/medico/citas") {
+        const denied = checkRole(["medico"]);
+        if (denied) return denied;
+        const miscitas = state.demoDb.citas.filter(
+          (c) => c.idMedico === state.session.id && c.estado === "pendiente"
+        );
+        return { status: 200, data: { mis_citas_pendientes: miscitas }, isDemo: true };
+      }
+
+      // 6. PUT /medico/citas/:id/liberar
+      const liberarMatch = path.match(/^\/medico\/citas\/(\d+)\/liberar$/);
+      if (method === "PUT" && liberarMatch) {
+        const denied = checkRole(["medico"]);
+        if (denied) return denied;
+        const idCita = Number(liberarMatch[1]);
+        const cita = state.demoDb.citas.find((c) => c.id === idCita && c.idMedico === state.session.id);
+        if (!cita) {
+          return { status: 404, data: { error: "Cita no encontrada" }, isDemo: true };
+        }
+        cita.estado = "liberada";
+        return { status: 200, data: { mensaje: "Cita liberada exitosamente" }, isDemo: true };
+      }
+
+      // 7. POST /admin/medicos
+      if (method === "POST" && path === "/admin/medicos") {
+        const denied = checkRole(["admin"]);
+        if (denied) return denied;
+        if (!body?.nombre || !body?.usuario || !body?.password) {
+          return { status: 400, data: { error: "El usuario ya existe o datos inválidos" }, isDemo: true };
+        }
+        const exists = state.demoDb.medicos.some((m) => m.usuario === body.usuario);
+        if (exists) {
+          return { status: 400, data: { error: "El usuario ya existe o datos inválidos" }, isDemo: true };
+        }
+        const newId = state.demoDb.nextMedicoId++;
+        state.demoDb.medicos.push({
+          id: newId,
+          nombre: body.nombre.trim(),
+          usuario: body.usuario.trim(),
+          password: body.password,
+        });
+        refreshMedicoSuggestions();
+        return { status: 200, data: { mensaje: "Médico agregado", id_medico: newId }, isDemo: true };
+      }
+
+      // 8. GET /admin/citas
+      if (method === "GET" && path === "/admin/citas") {
+        const denied = checkRole(["admin"]);
+        if (denied) return denied;
+        return { status: 200, data: { citas: state.demoDb.citas }, isDemo: true };
+      }
+
+      // 9. DELETE /admin/citas/:id
+      const deleteMatch = path.match(/^\/admin\/citas\/(\d+)$/);
+      if (method === "DELETE" && deleteMatch) {
+        const denied = checkRole(["admin"]);
+        if (denied) return denied;
+        const idCita = Number(deleteMatch[1]);
+        const idx = state.demoDb.citas.findIndex((c) => c.id === idCita);
+        if (idx === -1) {
+          return { status: 404, data: { error: "Cita no encontrada" }, isDemo: true };
+        }
+        state.demoDb.citas.splice(idx, 1);
+        return { status: 200, data: { mensaje: "Cita eliminada" }, isDemo: true };
+      }
+
+      return { status: 404, data: { error: "Ruta no encontrada" }, isDemo: true };
+    }
+
+    async function apiRequest(method, path, body = null) {
+      // Si el usuario forzó el modo demo, ir directo a simulación
+      if (state.forceDemoMode) {
+        const sim = handleSimulatedRequest(method, path, body);
+        appendHttpLog({ method, path, status: sim.status, data: sim.data, isDemo: true });
+        return sim;
+      }
+
+      const url = `${getBaseUrl()}${path}`;
+      const options = {
+        method,
+        credentials: "include", // Indispensable para enviar y recibir la cookie httpOnly 'token'
+        headers: {},
+      };
+
+      if (body !== null && method !== "GET" && method !== "HEAD") {
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+      }
+
+      try {
+        const res = await fetch(url, options);
+        state.backendOnline = true;
+        updateConnectionUI();
+
+        let parsed;
+        const contentType = res.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+          parsed = await res.json();
+        } else {
+          const text = await res.text();
+          parsed = { raw: text };
+        }
+
+        appendHttpLog({ method, path, status: res.status, data: parsed, isDemo: false });
+        return { status: res.status, data: parsed, isDemo: false };
+      } catch (err) {
+        state.backendOnline = false;
+        updateConnectionUI();
+
+        if (state.demoAutoFallback) {
+          const sim = handleSimulatedRequest(method, path, body);
+          appendHttpLog({ method, path, status: sim.status, data: sim.data, isDemo: true });
+          return sim;
+        }
+
+        const errObj = {
+          error: `Error de red al conectar con ${url}. Verifica que el servidor Express esté corriendo.`,
+        };
+        appendHttpLog({ method, path, status: 503, data: errObj, isDemo: false });
+        return { status: 503, data: errObj, isDemo: false };
+      }
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE ROLES (PACIENTE / MÉDICO / ADMINISTRADOR)
+    // =========================================================================
+    function switchRoleTab(role) {
+      state.activeRole = role;
+
+      document.querySelectorAll(".role-tab").forEach((btn) => {
+        const isCurrent = btn.dataset.roleTab === role;
+        btn.classList.toggle("bg-sol", isCurrent && role === "paciente");
+        btn.classList.toggle("bg-talavera", isCurrent && role === "medico");
+        btn.classList.toggle("text-white", isCurrent && role === "medico");
+        btn.classList.toggle("bg-bugambilia", isCurrent && role === "admin");
+        btn.classList.toggle("text-white", isCurrent && role === "admin");
+        btn.classList.toggle("bg-white", !isCurrent);
+        btn.classList.toggle("text-tinta", !isCurrent);
+      });
+
+      document.querySelectorAll(".role-panel").forEach((panel) => {
+        panel.classList.add("hidden");
+        panel.classList.remove("grid");
+      });
+
+      const activePanel = document.getElementById(`panel-${role}`);
+      if (activePanel) {
+        activePanel.classList.remove("hidden");
+        if (role === "paciente" || role === "medico") {
+          activePanel.classList.add("grid");
+        }
+      }
+    }
+
+    // =========================================================================
+    // MANEJADORES DE FORMULARIOS Y ACCIONES
+    // =========================================================================
+    function initPacienteEvents() {
+      const form = document.getElementById("pacienteCitaForm");
+      const quickSelect = document.getElementById("quickMedicoSelect");
+      const idMedicoInput = document.getElementById("idMedico");
+
+      quickSelect.addEventListener("change", () => {
+        if (quickSelect.value) {
+          idMedicoInput.value = quickSelect.value;
+          setFieldError("idMedico", "");
+        }
+      });
+
+      document.getElementById("fillSamplePatientBtn").addEventListener("click", () => {
+        clearCitaFormErrors();
+        document.getElementById("nss").value = "1234567890";
+        document.getElementById("curp").value = "HELS990214MMCRLN04";
+        document.getElementById("nombrePaciente").value = "Sofía Hernández López";
+        document.getElementById("telefono").value = "4431234567";
+        document.getElementById("idMedico").value = "1";
+        document.getElementById("sintomas").value = "Dolor de garganta y fiebre leve, 2 días de evolución.";
+        showBanner("info", "Se llenaron datos de ejemplo válidos según <span class='font-mono'>esquemaCita</span>.");
+      });
+
+      document.getElementById("clearPacienteFormBtn").addEventListener("click", () => {
+        form.reset();
+        idMedicoInput.value = "1";
+        clearCitaFormErrors();
+        hideBanner();
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearCitaFormErrors();
+
+        const payload = {
+          nss: document.getElementById("nss").value.trim(),
+          curp: document.getElementById("curp").value.trim().toUpperCase(),
+          nombre: document.getElementById("nombrePaciente").value.trim(),
+          telefono: document.getElementById("telefono").value.trim(),
+          sintomas: document.getElementById("sintomas").value.trim(),
+          idMedico: Number(document.getElementById("idMedico").value),
+        };
+
+        const clientErrors = validateCitaClient(payload);
+        if (Object.keys(clientErrors).length > 0) {
+          Object.entries(clientErrors).forEach(([field, msg]) => setFieldError(field, msg));
+          showBanner("error", "Revisa los campos marcados en rojo antes de enviar la cita.");
+          return;
+        }
+
+        const result = await apiRequest("POST", "/paciente/citas", payload);
+
+        if (result.status >= 200 && result.status < 300) {
+          const cardBody = document.getElementById("citaConfirmadaBody");
+          cardBody.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-white border-2 border-tinta space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-agave">¡Cita Registrada!</span>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-lima border border-tinta font-bold">
+                  ID #${escapeHtml(result.data.id_cita ?? "—")}
+                </span>
+              </div>
+              <p class="font-display text-2xl font-bold text-azulejo">
+                Hora asignada: ${escapeHtml(result.data.hora_asignada ?? "—")}
+              </p>
+              <p class="text-xs text-neutral-600">
+                Paciente: <span class="font-bold text-tinta">${escapeHtml(payload.nombre)}</span> · Médico ID: <span class="font-mono font-bold">${escapeHtml(payload.idMedico)}</span>
+              </p>
+            </div>
+          `;
+          showBanner(
+            "success",
+            `Cita registrada con éxito. Hora asignada: <span class="font-mono font-bold">${escapeHtml(result.data.hora_asignada)}</span> (ID Cita: <span class="font-mono font-bold">${escapeHtml(result.data.id_cita)}</span>).`
+          );
+        } else {
+          const errMsg = Array.isArray(result.data?.error)
+            ? result.data.error.join("<br>• ")
+            : result.data?.error || "No se pudo registrar la cita.";
+          showBanner("error", `<strong>Error HTTP ${result.status}:</strong><br>• ${errMsg}`);
+        }
+      });
+    }
+
+    function initMedicoEvents() {
+      document.getElementById("loginMedicoForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const usuario = document.getElementById("medicoUsuario").value.trim();
+        const password = document.getElementById("medicoPassword").value;
+
+        const res = await apiRequest("POST", "/login/medico", { usuario, password });
+        if (res.status >= 200 && res.status < 300) {
+          // Si venía de respuesta real del backend, inferimos usuario en sesión de UI
+          if (!state.session.authenticated) {
+            state.session = {
+              authenticated: true,
+              rol: "medico",
+              usuario,
+              id: null,
+              simulated: res.isDemo,
+            };
+            updateSessionUI();
+          }
+          showBanner("success", escapeHtml(res.data?.message || "Inicio de sesión Médico exitoso."));
+          await loadMedicoCitas();
+        } else {
+          const errTxt = Array.isArray(res.data?.error) ? res.data.error.join(", ") : res.data?.error;
+          showBanner("error", `Error al iniciar sesión (HTTP ${res.status}): ${escapeHtml(errTxt || "Credenciales inválidas")}`);
+        }
+      });
+
+      document.getElementById("refreshMedicoCitasBtn").addEventListener("click", loadMedicoCitas);
+    }
+
+    async function loadMedicoCitas() {
+      const container = document.getElementById("medicoCitasContainer");
+      const res = await apiRequest("GET", "/medico/citas");
+
+      if (res.status < 200 || res.status >= 300) {
+        const msg = res.data?.error || "No autorizado para ver citas de médico.";
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border-2 border-tinta text-sm font-semibold text-rose-900">
+            HTTP ${res.status}: ${escapeHtml(msg)}
+          </div>
+        `;
+        return;
+      }
+
+      const citas = res.data?.mis_citas_pendientes || [];
+      if (citas.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center rounded-xl border-2 border-dashed border-neutral-300 bg-amber-50/50 text-sm text-neutral-700 font-medium">
+            No tienes citas pendientes por atender en este momento. 🎉
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = citas
+        .map(
+          (c) => `
+          <div class="p-4 rounded-xl bg-amber-50/70 border-2 border-tinta flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-sol border border-tinta font-mono text-xs font-bold text-tinta">
+                  Hora: ${escapeHtml(c.hora)}
+                </span>
+                <span class="font-mono text-xs text-neutral-600">Cita #${escapeHtml(c.id)}</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-tinta font-mono text-[11px] uppercase">
+                  ${escapeHtml(c.estado)}
+                </span>
+              </div>
+              <p class="font-display font-bold text-lg text-tinta">${escapeHtml(c.nombre)}</p>
+              <p class="text-xs text-neutral-700">
+                <span class="font-bold">NSS:</span> <span class="font-mono">${escapeHtml(c.nss)}</span> ·
+                <span class="font-bold">CURP:</span> <span class="font-mono">${escapeHtml(c.curp)}</span> ·
+                <span class="font-bold">Tel:</span> <span class="font-mono">${escapeHtml(c.telefono)}</span>
+              </p>
+              <p class="text-xs sm:text-sm text-neutral-800 bg-white p-2 rounded-lg border border-neutral-200">
+                <span class="font-bold">Síntomas:</span> ${escapeHtml(c.sintomas)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="liberarCitaMedico(${Number(c.id)})"
+              class="sticker-btn px-4 py-2.5 bg-lima text-tinta font-display font-bold text-sm shrink-0"
+            >
+              Liberar Cita
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function liberarCitaMedico(idCita) {
+      const res = await apiRequest("PUT", `/medico/citas/${idCita}/liberar`);
+      if (res.status >= 200 && res.status < 300) {
+        showBanner("success", `Cita #${idCita} liberada exitosamente.`);
+        await loadMedicoCitas();
+      } else {
+        showBanner("error", `No se pudo liberar la cita #${idCita} (HTTP ${res.status}): ${escapeHtml(res.data?.error || "")}`);
+      }
+    }
+
+    function initAdminEvents() {
+      document.getElementById("loginAdminForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const usuario = document.getElementById("adminUsuario").value.trim();
+        const password = document.getElementById("adminPassword").value;
+
+        const res = await apiRequest("POST", "/login/admin", { usuario, password });
+        if (res.status >= 200 && res.status < 300) {
+          if (!state.session.authenticated) {
+            state.session = {
+              authenticated: true,
+              rol: "admin",
+              usuario,
+              id: null,
+              simulated: res.isDemo,
+            };
+            updateSessionUI();
+          }
+          showBanner("success", escapeHtml(res.data?.message || "Inicio de sesión Admin exitoso."));
+          await loadAdminCitas();
+        } else {
+          const errTxt = Array.isArray(res.data?.error) ? res.data.error.join(", ") : res.data?.error;
+          showBanner("error", `Error de autenticación Admin (HTTP ${res.status}): ${escapeHtml(errTxt || "Credenciales inválidas")}`);
+        }
+      });
+
+      document.getElementById("crearMedicoForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById("medicoNombre").value.trim();
+        const usuario = document.getElementById("nuevoMedicoUsuario").value.trim();
+        const password = document.getElementById("nuevoMedicoPassword").value;
+
+        const res = await apiRequest("POST", "/admin/medicos", { nombre, usuario, password });
+        if (res.status >= 200 && res.status < 300) {
+          showBanner(
+            "success",
+            `Médico agregado con éxito (ID: <span class="font-mono font-bold">${escapeHtml(res.data?.id_medico ?? "—")}</span>).`
+          );
+          e.target.reset();
+        } else {
+          showBanner("error", `Error al agregar médico (HTTP ${res.status}): ${escapeHtml(res.data?.error || "Datos inválidos")}`);
+        }
+      });
+
+      document.getElementById("refreshAdminCitasBtn").addEventListener("click", loadAdminCitas);
+    }
+
+    async function loadAdminCitas() {
+      const container = document.getElementById("adminCitasContainer");
+      const res = await apiRequest("GET", "/admin/citas");
+
+      if (res.status < 200 || res.status >= 300) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border-2 border-tinta text-sm font-semibold text-rose-900">
+            HTTP ${res.status}: ${escapeHtml(res.data?.error || "Requiere sesión de Administrador")}
+          </div>
+        `;
+        return;
+      }
+
+      const citas = res.data?.citas || [];
+      if (citas.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center rounded-xl border-2 border-dashed border-neutral-300 bg-neutral-50 text-sm text-neutral-600">
+            No hay citas registradas en la base de datos.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-sol border-b-2 border-tinta font-display text-tinta">
+              <th class="p-2.5">ID</th>
+              <th class="p-2.5">Hora</th>
+              <th class="p-2.5">Paciente</th>
+              <th class="p-2.5">NSS / CURP</th>
+              <th class="p-2.5">Médico ID</th>
+              <th class="p-2.5">Estado</th>
+              <th class="p-2.5 text-right">Acción</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200">
+            ${citas
+              .map(
+                (c) => `
+              <tr class="hover:bg-amber-50/70">
+                <td class="p-2.5 font-mono font-bold">#${escapeHtml(c.id)}</td>
+                <td class="p-2.5 font-mono font-bold text-azulejo">${escapeHtml(c.hora)}</td>
+                <td class="p-2.5 font-semibold">${escapeHtml(c.nombre)}</td>
+                <td class="p-2.5 font-mono text-xs">
+                  <div>${escapeHtml(c.nss)}</div>
+                  <div class="text-neutral-500">${escapeHtml(c.curp)}</div>
+                </td>
+                <td class="p-2.5 font-mono">${escapeHtml(c.idMedico)}</td>
+                <td class="p-2.5">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-mono font-bold border border-tinta ${
+                    c.estado === "pendiente" ? "bg-amber-200 text-tinta" : "bg-emerald-200 text-tinta"
+                  }">
+                    ${escapeHtml(c.estado)}
+                  </span>
+                </td>
+                <td class="p-2.5 text-right">
+                  <button
+                    type="button"
+                    onclick="eliminarCitaAdmin(${Number(c.id)})"
+                    class="sticker-btn px-3 py-1 bg-rose-500 text-white font-bold text-xs"
+                  >
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            `
+              )
+              .join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function eliminarCitaAdmin(idCita) {
+      const res = await apiRequest("DELETE", `/admin/citas/${idCita}`);
+      if (res.status >= 200 && res.status < 300) {
+        showBanner("success", `Cita #${idCita} eliminada correctamente.`);
+        await loadAdminCitas();
+      } else {
+        showBanner("error", `No se pudo eliminar la cita #${idCita} (HTTP ${res.status}): ${escapeHtml(res.data?.error || "")}`);
+      }
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN GLOBAL
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Pestañas de rol
+      document.querySelectorAll(".role-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchRoleTab(btn.dataset.roleTab));
+      });
+
+      // Botones de cerrar sesión compartidos
+      document.querySelectorAll("[data-logout-btn]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const res = await apiRequest("POST", "/logout");
+          state.session = { authenticated: false, rol: null, usuario: null, id: null, simulated: false };
+          updateSessionUI();
+          showBanner("info", escapeHtml(res.data?.message || "Sesión cerrada."));
+        });
+      });
+
+      // Banner y consola
+      document.getElementById("closeFeedbackBtn").addEventListener("click", hideBanner);
+      document.getElementById("clearLogsBtn").addEventListener("click", () => {
+        document.getElementById("httpLogList").innerHTML = `
+          <div class="p-3 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-400">
+            Bitácora limpiada.
+          </div>
+        `;
+      });
+
+      // Controles de servidor y demo
+      document.getElementById("checkHealthBtn").addEventListener("click", () => checkBackendHealth(false));
+      document.getElementById("demoModeToggle").addEventListener("change", (e) => {
+        state.forceDemoMode = e.target.checked;
+        updateConnectionUI();
+        showBanner(
+          "info",
+          state.forceDemoMode
+            ? "<strong>Modo Demo forzado:</strong> todas las acciones se simularán localmente sin enviar peticiones a red."
+            : "<strong>Modo Demo forzado desactivado:</strong> se intentará conectar con el backend configurado."
+        );
+      });
+
+      document.getElementById("resetDemoBtn").addEventListener("click", () => {
+        state.demoDb = {
+          medicos: [
+            { id: 1, nombre: "Dr. Juan Pérez", usuario: "drjuan", password: "salud123!" },
+            { id: 2, nombre: "Dra. María González", usuario: "dramaria", password: "clinica456!" },
+          ],
+          citas: [
+            {
+              id: 101,
+              nss: "1234567890",
+              curp: "PEGJ900101HMCRLN01",
+              nombre: "Jorge Peña Morales",
+              telefono: "4432221100",
+              sintomas: "Dolor de cabeza y fiebre ligera",
+              idMedico: 1,
+              hora: "09:00",
+              estado: "pendiente",
+            },
+            {
+              id: 102,
+              nss: "9876543210",
+              curp: "LOMR950505MMCRLN02",
+              nombre: "Mariana López Ramírez",
+              telefono: "4435558899",
+              sintomas: "Tos seca persistente",
+              idMedico: 2,
+              hora: "09:00",
+              estado: "pendiente",
+            },
+          ],
+          nextCitaId: 103,
+          nextMedicoId: 3,
+        };
+        refreshMedicoSuggestions();
+        showBanner("success", "Datos del entorno Demo restablecidos a su estado inicial.");
+      });
+
+      initPacienteEvents();
+      initMedicoEvents();
+      initAdminEvents();
+      refreshMedicoSuggestions();
+      updateConnectionUI();
+      updateSessionUI();
+      switchRoleTab("paciente");
+
+      // Comprobación silenciosa inicial al servidor local
+      checkBackendHealth(true);
+    });
+  </script>
+</body>
+</html>
