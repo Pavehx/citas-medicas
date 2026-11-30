@@ -27,7 +27,7 @@ jobs:
 
       - name: Ejecutar pruebas antes de desplegar
         env:
-          MI_SECRETO: ${{ secrets.MI_SECRETO }}
+          mi_secreta: ${{ secrets.MI_SECRETA }}
         run: NODE_ENV=test pnpm test
 
       - name: Disparar despliegue en Render
